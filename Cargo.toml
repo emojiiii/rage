@@ -4,6 +4,7 @@ members = [
     "age-core",
     "age-plugin",
     "rage",
+    "age-wasm",
 ]
 resolver = "2"
 

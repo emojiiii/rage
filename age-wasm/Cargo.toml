@@ -1,0 +1,50 @@
+[package]
+name = "age-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "WebAssembly bindings for the age encryption library"
+license = "MIT OR Apache-2.0"
+authors = ["Claude <noreply@anthropic.com>"]
+repository = "https://github.com/str4d/rage"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Core age dependencies (WASM-compatible)
+age = { path = "../age", default-features = false }
+age-core = { path = "../age-core", default-features = false }
+
+# WASM-specific dependencies
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "console",
+  "Window",
+  "Performance",
+] }
+console_error_panic_hook = { version = "0.1", optional = true }
+
+# Required age dependencies (ensure WASM compatibility)
+base64 = "0.21"
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+hkdf = "0.12"
+hmac = "0.12"
+sha2 = "0.10"
+scrypt = { version = "0.11", default-features = false }
+rand = "0.8"
+getrandom = { version = "0.2", features = ["js"] }
+bech32 = "0.9"
+cookie-factory = "0.3.1"
+nom = { version = "7", default-features = false, features = ["alloc"] }
+subtle = "2"
+zeroize = "1"
+
+[features]
+default = ["console_error_panic_hook"]
+armor = ["age/armor"]
+unstable = ["age/unstable"]
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O", "--enable-simd"]
